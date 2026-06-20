@@ -1,5 +1,6 @@
 "use client"
 
+import Image from "next/image"
 import { motion } from "motion/react"
 import { ArrowRight, Download } from "lucide-react"
 import { Github, Linkedin } from "@/components/icons"
@@ -28,6 +29,25 @@ export function Hero() {
       </div>
 
       <div className="mx-auto flex w-full max-w-4xl flex-col items-center px-4 text-center md:px-6">
+
+        {profile.image && (
+          <motion.div
+            initial={{ opacity: 0, scale: 0.5 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.5, type: "spring", stiffness: 100 }}
+            className="mb-8 overflow-hidden rounded-full border-4 border-primary/20 shadow-xl"
+          >
+            <Image
+              src={profile.image}
+              alt={profile.name}
+              width={160}
+              height={160}
+              priority
+              quality={100}
+              className="size-32 object-cover object-[center_15%] scale-125 sm:size-40"
+            />
+          </motion.div>
+        )}
 
         <motion.h1
           initial={{ opacity: 0, y: 20 }}

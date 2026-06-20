@@ -1,4 +1,4 @@
-import { Mail, MapPin, Phone } from "lucide-react"
+import { Mail, MapPin } from "lucide-react"
 import { Github, Linkedin } from "@/components/icons"
 import type { ComponentType, SVGProps } from "react"
 
@@ -9,9 +9,9 @@ export const profile = {
     "Software Engineering student passionate about building modern applications, exploring Linux systems, and growing into Cloud and DevOps engineering. I enjoy creating reliable software, learning infrastructure technologies, and solving real-world problems through clean engineering practices.",
   location: "Tunis, Tunisia",
   email: "Khalilboujemaa2@gmail.com",
-  phone: "+216 28 158 292",
   github: "https://github.com/khalilProg",
   linkedin: "https://www.linkedin.com/in/khalil-boujemaa/",
+  image: "/myface.jpg",
 }
 
 export const navLinks = [
@@ -116,7 +116,7 @@ export const projects: Project[] = [
     description:
       "A modern dashboard created to manage MongoDB collections and visualize data more efficiently than working directly through terminal commands.",
     tech: ["Next.js", "React", "Tailwind CSS", "MongoDB", "TypeScript"],
-    github: "https://github.com/khalilProg",
+    github: "https://github.com/khalilProg/mongodb-admin",
     image: "/projects/mongo-dashboard.png",
   },
 ]
@@ -164,12 +164,6 @@ export const contactItems: ContactItem[] = [
     label: "Email",
     value: profile.email,
     href: `mailto:${profile.email}`,
-  },
-  {
-    icon: Phone,
-    label: "Phone",
-    value: profile.phone,
-    href: `tel:${profile.phone.replace(/\s/g, "")}`,
   },
   {
     icon: Github,
