@@ -1,4 +1,4 @@
-import { Boxes, CodeXml, Database, Layers, Server, TerminalSquare, type LucideIcon } from "lucide-react"
+import { Boxes, CodeXml, Database, Layers, Server, TerminalSquare, UsersRound, Workflow, type LucideIcon } from "lucide-react"
 import { SectionContainer } from "@/components/page-layout"
 import { SectionHeading } from "@/components/section-heading"
 import { SkillBadge } from "@/components/skill-badge"
@@ -10,6 +10,8 @@ const icons: Partial<Record<string, LucideIcon>> = {
   Backend: Server,
   Databases: Database,
   Systems: TerminalSquare,
+  "Engineering Practices": Workflow,
+  "Professional Skills": UsersRound,
 }
 
 export function Skills() {
@@ -18,7 +20,7 @@ export function Skills() {
   return (
     <SectionContainer id="skills">
       <div className="grid items-start gap-4 md:grid-cols-[0.62fr_1fr] md:gap-12 lg:gap-20">
-        <SectionHeading id="skills" title="Tools of the trade" description="The languages and tools I use for application development and Linux systems." />
+        <SectionHeading id="skills" title="Tools of the trade" description="Languages, tools, and practices I use to build software and work with teams." />
         <div className="divide-y divide-border border-y border-border">
           {ordered.map(({ title, skills }) => {
             const Icon = icons[title] ?? Boxes

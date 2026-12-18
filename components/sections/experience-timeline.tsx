@@ -45,16 +45,16 @@ function ExperienceCard({ experience }: { experience: Experience }) {
     <TimelineEntry
       period={
         <>
-          <time dateTime={startDate}>{formatDate(startDate)}</time>
+          <time dateTime={startDate} className="whitespace-nowrap">{formatDate(startDate)}</time>
           {" – "}
-          {endDate ? <time dateTime={endDate}>{formatDate(endDate)}</time> : "Present"}
+          {endDate ? <time dateTime={endDate} className="whitespace-nowrap">{formatDate(endDate)}</time> : "Present"}
         </>
       }
       title={position}
       organization={location ? `${organization}, ${location}` : organization}
       technologies={technologies}
     >
-      <p className="mt-3 max-w-prose leading-relaxed text-muted-foreground">{description}</p>
+      {description && <p className="mt-3 max-w-prose leading-relaxed text-muted-foreground">{description}</p>}
       {[{ heading: "Responsibilities", items: responsibilities }, { heading: "Achievements", items: achievements }].map(({ heading, items }) => items?.length ? (
         <div key={heading} className="mt-4">
           <h4 className="font-semibold">{heading}</h4>

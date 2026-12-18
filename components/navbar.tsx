@@ -90,8 +90,8 @@ export function Navbar({ links }: { links: NavLink[] }) {
           aria-current={isHome && active === href ? "location" : undefined}
           onClick={mobile ? () => setOpen(false) : undefined}
           className={cn(
-            "flex min-h-11 items-center rounded-(--control-radius) px-3 text-sm font-medium text-muted-foreground hover:bg-accent hover:text-foreground motion-safe:transition-colors",
-            "aria-[current=location]:bg-accent aria-[current=location]:text-primary",
+            "flex min-h-11 items-center rounded-(--control-radius) px-3 text-sm font-medium text-muted-foreground hover:bg-accent/60 hover:text-foreground motion-safe:transition-colors motion-safe:duration-(--motion-fast) motion-safe:ease-(--ease-out)",
+            "aria-[current=location]:bg-accent/80 aria-[current=location]:text-primary aria-[current=location]:hover:bg-accent",
           )}
         >
           {label}
@@ -111,7 +111,7 @@ export function Navbar({ links }: { links: NavLink[] }) {
           Khalil Boujemaa
         </NavigationLink>
 
-        <ul className="hidden items-center lg:flex">{navigationLinks(false)}</ul>
+        <ul className="hidden items-center gap-1 lg:flex">{navigationLinks(false)}</ul>
 
         <div className="flex items-center gap-2">
           <ThemeToggle />
@@ -132,7 +132,7 @@ export function Navbar({ links }: { links: NavLink[] }) {
           ref={menu}
           id="mobile-navigation"
           hidden={!open}
-          className="absolute inset-x-(--page-gutter) top-full mt-2 max-h-[calc(100dvh-var(--nav-height)-1rem)] overflow-auto rounded-panel border border-border bg-card p-2 shadow-lg lg:hidden"
+          className="absolute inset-x-(--page-gutter) top-full mt-2 max-h-[calc(100dvh-var(--nav-height)-1rem)] overflow-auto rounded-panel border border-border bg-card p-2 shadow-lg space-y-1 lg:hidden"
         >
           {navigationLinks(true)}
         </ul>

@@ -7,7 +7,7 @@ export const profile = {
   email: "Khalilboujemaa2@gmail.com",
   github: "https://github.com/khalilProg",
   linkedin: "https://www.linkedin.com/in/khalil-boujemaa/",
-  image: "/myface.jpg",
+  image: "/portrait.jpg",
   resume: "/resume.pdf",
   url: "https://mohamed-khalil-boujemaa.vercel.app",
 }
@@ -47,7 +47,7 @@ export const skillCategories: SkillCategory[] = [
   },
   {
     title: "Backend",
-    skills: ["Node.js", "Express", "Symfony", "REST APIs"],
+    skills: ["Node.js", "Express", "Symfony", "Spring Boot", "Django", "REST APIs"],
   },
   {
     title: "Databases",
@@ -57,23 +57,30 @@ export const skillCategories: SkillCategory[] = [
     title: "Systems",
     skills: ["Linux", "Docker", "Git"],
   },
+  {
+    title: "Engineering Practices",
+    skills: ["Scrum", "UML"],
+  },
+  {
+    title: "Professional Skills",
+    skills: ["Problem Solving", "Critical Thinking", "Leadership"],
+  },
 ]
 
 export const aboutParagraphs = [
   "I am a Software Engineering student at ESPRIT based in Tunis, Tunisia. My journey started with web development and gradually expanded into backend systems, Linux administration, automation, and cloud technologies.",
   "I enjoy understanding how systems work under the hood, optimizing workflows, and building software that is both functional and maintainable.",
   "I use Arch Linux as my primary operating system and enjoy customizing my development environment with tools such as Neovim, Hyprland, and modern Linux\u00a0tooling.",
-  "My long-term goal is to become a DevOps and Cloud Engineer while maintaining strong software engineering fundamentals.",
 ]
 
 export type Project = {
   id: string
   slug: string
   title: string
-  subtitle: string
-  description: string
+  subtitle?: string
+  description?: string
   detailedDescription?: string
-  category: string
+  category?: string
   features?: string[]
   technologies: string[]
   images: { src: string; alt: string }[]
@@ -141,6 +148,22 @@ export const projects: Project[] = [
       alt: "MongoDB admin dashboard showing collections, field statistics, and a document preview",
     }],
   },
+  {
+    id: "tunsa-platform",
+    slug: "tunsa-platform",
+    title: "Tunsa Platform",
+    description: "The platform I worked on during my internship at Tunsa.",
+    category: "Internship project",
+    technologies: [],
+    images: [],
+  },
+  {
+    id: "autoloc",
+    slug: "autoloc",
+    title: "AutoLoc",
+    technologies: [],
+    images: [],
+  },
 ]
 
 export type EducationItem = {
@@ -179,21 +202,38 @@ export type Experience = {
   startDate: string
   endDate?: string
   location?: string
-  description: string
+  description?: string
   responsibilities?: string[]
   achievements?: string[]
   technologies?: string[]
 }
 
-export const experiences: Experience[] = []
+export const experiences: Experience[] = [
+  {
+    id: "tunsa-2026",
+    organization: "Tunsa",
+    position: "Intern",
+    startDate: "2026-07-13",
+    endDate: "2026-08-28",
+    description: "Worked on the Tunsa platform.",
+  },
+  {
+    id: "tunisian-post-2024",
+    organization: "Tunisian Post",
+    position: "Intern",
+    startDate: "2024-07-01",
+    endDate: "2024-07-31",
+  },
+]
 
 export function formatDate(date: string) {
-  const [year, month] = date.split("-")
+  const [year, month, day] = date.split("-")
   if (!month) return year
 
   return new Intl.DateTimeFormat("en", {
     year: "numeric",
     month: "short",
+    day: day ? "numeric" : undefined,
     timeZone: "UTC",
-  }).format(new Date(`${year}-${month}-01T00:00:00Z`))
+  }).format(new Date(`${year}-${month}-${day ?? "01"}T00:00:00Z`))
 }
