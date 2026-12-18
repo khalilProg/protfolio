@@ -9,12 +9,14 @@ import { cn } from "@/lib/utils"
 export function ProjectCard({ project }: { project: Project }) {
   const preview = project.images[0]
   const href = `/projects/${project.slug}`
-  const disclosure = project.features?.length ? (project.technologies.length ? "Stack and capabilities" : "Capabilities") : "Technology stack"
+  const disclosure = project.featuresHeading ?? (project.features?.length
+    ? (project.technologies.length ? "Stack and capabilities" : "Capabilities")
+    : "Technology stack")
 
   return (
     <article className={cn("case-preview", project.featured && "case-preview-featured", !preview && "case-preview-no-image border-t border-border pt-5")}>
       {preview && (
-        <Link href={href} aria-label={`Open ${project.title} case study`} className="case-preview-image">
+        <Link href={href} aria-label={`Open ${project.title} case study`} className="case-preview-image" style={{ aspectRatio: preview.aspectRatio }}>
           <Image
             src={preview.src}
             alt={preview.alt}

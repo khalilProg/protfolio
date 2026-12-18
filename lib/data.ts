@@ -81,9 +81,10 @@ export type Project = {
   description?: string
   detailedDescription?: string
   category?: string
+  featuresHeading?: string
   features?: string[]
   technologies: string[]
-  images: { src: string; alt: string }[]
+  images: { src: string; alt: string; aspectRatio?: string }[]
   github?: string
   demo?: string
   featured?: boolean
@@ -151,17 +152,50 @@ export const projects: Project[] = [
   {
     id: "tunsa-platform",
     slug: "tunsa-platform",
-    title: "Tunsa Platform",
-    description: "The platform I worked on during my internship at Tunsa.",
+    title: "Espace Membres TUNSA",
+    subtitle: "Member platform for the Tunisian Space Association",
+    description: "A single workspace where TUNSA members can find the information and tools they need to take part in the association’s activities.",
+    detailedDescription: "During my internship at TUNSA, I worked primarily on the Community Hub. The platform is designed to grow over time, with the first version planned around the modules listed here.",
     category: "Internship project",
+    featuresHeading: "Planned first-version modules",
+    features: [
+      "Discussions for members, teams, and projects",
+      "Team membership and responsibilities",
+      "Project goals, progress, documents, and participants",
+      "Task planning, assignment, and tracking",
+      "Calendar for meetings, deadlines, and activities",
+      "Shared data for teams and projects",
+      "Membership dues, payments, and transaction history",
+      "Internal request submission and tracking",
+      "Shop for association products",
+      "Event management, registration, and participation",
+      "Ideas and proposals for new initiatives",
+      "Official news, announcements, and publications",
+    ],
     technologies: [],
-    images: [],
+    images: [{
+      src: "/projects/tunsa-discussion.webp",
+      alt: "Edited view of the TUNSA team discussion dashboard with conversation and announcement panels",
+      aspectRatio: "1672 / 760",
+    }],
   },
   {
     id: "autoloc",
     slug: "autoloc",
     title: "AutoLoc",
-    technologies: [],
+    subtitle: "Car rental agency management",
+    description: "A Spring Boot backend for the day-to-day work of a car rental agency, from managing vehicles and clients to tracking reservations, contracts, and payments.",
+    detailedDescription: "The REST API models how rental agencies operate. Staff and vehicles can be assigned to branches, equipment can be assigned to vehicles, and maintenance can be tracked alongside rental activity. The project uses Spring Data JPA with MySQL and documents its API with OpenAPI.",
+    category: "Backend application",
+    features: [
+      "Fleet and equipment management",
+      "Branch assignments for vehicles and staff",
+      "Client and reservation records",
+      "Rental contracts and payment records",
+      "Vehicle maintenance tracking",
+      "OpenAPI documentation",
+    ],
+    technologies: ["Java", "Spring Boot", "Spring Data JPA", "MySQL", "OpenAPI", "Docker Compose"],
     images: [],
   },
 ]
@@ -211,11 +245,11 @@ export type Experience = {
 export const experiences: Experience[] = [
   {
     id: "tunsa-2026",
-    organization: "Tunsa",
+    organization: "TUNSA",
     position: "Intern",
     startDate: "2026-07-13",
     endDate: "2026-08-28",
-    description: "Worked on the Tunsa platform.",
+    description: "Worked primarily on the Community Hub for Espace Membres TUNSA, the association’s member platform.",
   },
   {
     id: "tunisian-post-2024",

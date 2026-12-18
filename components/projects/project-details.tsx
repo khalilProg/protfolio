@@ -37,9 +37,9 @@ export function ProjectDetails({ project }: { project: Project }) {
       {(project.images.length > 0 || hasOverview || hasDetails) && (
         <div className="page-width grid items-start gap-8 py-8 md:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:gap-14 lg:py-13">
           <div className="grid gap-5">
-            {project.images.map(({ src, alt }, index) => (
+            {project.images.map(({ src, alt, aspectRatio }, index) => (
               <figure key={src}>
-                <a href={src} className="case-study-image" aria-label={`Open full-size image: ${alt}`}>
+                <a href={src} className="case-study-image" style={{ aspectRatio }} aria-label={`Open full-size image: ${alt}`}>
                   <Image
                     src={src}
                     alt={alt}
@@ -74,7 +74,7 @@ export function ProjectDetails({ project }: { project: Project }) {
               )}
               {!!project.features?.length && (
                 <section aria-labelledby="project-features" className="py-6">
-                  <h2 id="project-features" className="font-heading text-xl font-semibold">Capabilities</h2>
+                  <h2 id="project-features" className="font-heading text-xl font-semibold">{project.featuresHeading ?? "Capabilities"}</h2>
                   <ul className="mt-3 list-disc space-y-1.5 ps-5 leading-relaxed text-muted-foreground marker:text-signal">
                     {project.features.map((feature) => <li key={feature}>{feature}</li>)}
                   </ul>
