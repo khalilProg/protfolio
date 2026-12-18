@@ -1,0 +1,83 @@
+/* Palette */
+:root {
+  --graphite-950: #121315;
+  --graphite-900: #191b1e;
+  --graphite-850: #202328;
+  --graphite-800: #282c30;
+  --graphite-700: #383d43;
+  --graphite-550: #676e73;
+  --fog-400: #a8afb3;
+  --linen-100: #eee9df;
+  --linen-50: #faf6ef;
+  --linen-0: #fffcf7;
+  --limestone-200: #e5ded2;
+  --limestone-350: #bfb4a3;
+  --stone-650: #62594e;
+  --copper-400: #ffa37f;
+  --copper-700: #913919;
+  --copper-wash: #f7e4da;
+  --oxide-900: #332621;
+  --mint-300: #b7e6cc;
+  --pine-750: #285b45;
+  --mint-wash: #e4efe7;
+  --pine-900: #1d322b;
+}
+
+/* Theme and layout */
+:root {
+  color-scheme: light;
+  --canvas: var(--linen-50);
+  --surface: var(--linen-0);
+  --surface-raised: var(--linen-100);
+  --ink: var(--graphite-950);
+  --ink-muted: var(--stone-650);
+  --accent: var(--copper-700);
+  --on-accent: var(--linen-0);
+  --accent-soft: var(--copper-wash);
+  --signal: var(--pine-750);
+  --signal-soft: var(--mint-wash);
+  --line: var(--limestone-200);
+  --line-strong: var(--limestone-350);
+
+  --page-width: 80rem;
+  --page-gutter: clamp(1.25rem, 4vw, 3rem);
+  --section-space: clamp(4rem, 8vw, 7.25rem);
+  --motion-fast: 180ms;
+  --motion-focus: 320ms;
+  --ease-out: cubic-bezier(0.2, 0.72, 0.25, 1);
+  --radius-base: 0.5rem;
+}
+
+.dark {
+  color-scheme: dark;
+  --canvas: var(--graphite-950);
+  --surface: var(--graphite-900);
+  --surface-raised: var(--graphite-850);
+  --ink: var(--linen-100);
+  --ink-muted: var(--fog-400);
+  --accent: var(--copper-400);
+  --on-accent: var(--graphite-950);
+  --accent-soft: var(--oxide-900);
+  --signal: var(--mint-300);
+  --signal-soft: var(--pine-900);
+  --line: var(--graphite-700);
+  --line-strong: var(--graphite-550);
+}
+
+/* Controls and fixed-color artwork */
+:root {
+  --nav-height: 4.25rem;
+  --panel-radius: calc(var(--radius-base) * 1.75);
+  --control-radius: var(--radius-base);
+  --board-background: var(--graphite-900);
+  --board-ink: var(--linen-100);
+  --board-muted: var(--fog-400);
+  --board-grid: color-mix(in oklab, var(--fog-400) 15%, transparent);
+  --board-line: var(--graphite-700);
+  --board-node: var(--graphite-850);
+  --board-copper: var(--copper-400);
+  --board-mint: var(--mint-300);
+  --board-tools-node: color-mix(in oklab, var(--board-mint) 9%, var(--board-node));
+  --board-copper-wash: color-mix(in oklab, var(--board-copper) 15%, transparent);
+  --image-stage: var(--graphite-850);
+}

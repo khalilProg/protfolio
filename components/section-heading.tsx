@@ -1,27 +1,24 @@
-import { Reveal } from "@/components/reveal"
+import { cn } from "@/lib/utils"
 
 export function SectionHeading({
-  eyebrow,
+  id,
   title,
   description,
+  split = false,
 }: {
-  eyebrow: string
+  id: string
   title: string
   description?: string
+  split?: boolean
 }) {
   return (
-    <Reveal className="mx-auto max-w-2xl text-center">
-      <p className="font-mono text-sm font-medium tracking-wider text-primary">
-        {eyebrow}
-      </p>
-      <h2 className="mt-3 text-balance font-heading text-3xl font-bold tracking-tight sm:text-4xl">
+    <header className={cn("mb-8 sm:mb-11", split && "md:flex md:items-end md:justify-between md:gap-12")}>
+      <h2 id={`${id}-heading`} className="section-title">
         {title}
       </h2>
       {description && (
-        <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
-          {description}
-        </p>
+        <p className={cn("mt-3 max-w-[40ch] text-pretty leading-relaxed text-muted-foreground", split && "md:mt-0")}>{description}</p>
       )}
-    </Reveal>
+    </header>
   )
 }

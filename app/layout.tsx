@@ -1,55 +1,52 @@
 import { Analytics } from "@vercel/analytics/next"
 import type { Metadata, Viewport } from "next"
-import { Space_Grotesk, Geist_Mono, Inter } from "next/font/google"
+import localFont from "next/font/local"
+import { PageLayout } from "@/components/page-layout"
 import { ThemeProvider } from "@/components/theme-provider"
+import { profile } from "@/lib/data"
 import "./globals.css"
 
-const inter = Inter({ variable: "--font-sans", subsets: ["latin"] })
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-heading",
-  subsets: ["latin"],
+const instrumentSans = localFont({
+  src: "./fonts/instrument-sans.woff2",
+  variable: "--portfolio-sans",
+  weight: "400 700",
+  display: "swap",
 })
-const geistMono = Geist_Mono({
-  variable: "--font-mono",
-  subsets: ["latin"],
+const bricolageGrotesque = localFont({
+  src: "./fonts/bricolage-grotesque.woff2",
+  variable: "--portfolio-heading",
+  weight: "200 800",
+  display: "swap",
+})
+const geistMono = localFont({
+  src: "./fonts/geist-mono.woff2",
+  variable: "--portfolio-mono",
+  weight: "100 900",
+  display: "swap",
+  preload: false,
 })
 
-const siteUrl = "https://mohamed-khalil-boujemaa.vercel.app"
+const title = `${profile.name} — ${profile.title}`
+const description = "Software Engineering student at ESPRIT passionate about building modern applications, exploring Linux systems, and growing into Cloud and DevOps engineering."
+const portrait = { url: profile.image, alt: `Portrait of ${profile.name}` }
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: "Mohamed Khalil Boujemaa — Full-Stack Developer & DevOps Enthusiast",
-  description:
-    "Software Engineering student at ESPRIT passionate about building modern applications, exploring Linux systems, and growing into Cloud and DevOps engineering.",
-  keywords: [
-    "Mohamed Khalil Boujemaa",
-    "Software Engineer",
-    "Full-Stack Developer",
-    "DevOps",
-    "Cloud Engineer",
-    "Next.js",
-    "Linux",
-    "ESPRIT",
-    "Tunisia",
-  ],
-  authors: [{ name: "Mohamed Khalil Boujemaa" }],
-  creator: "Mohamed Khalil Boujemaa",
-  generator: "v0.app",
+  metadataBase: new URL(profile.url),
+  title: { default: title, template: `%s | ${profile.name}` },
+  description,
+  authors: [{ name: profile.name }],
+  creator: profile.name,
+  alternates: { canonical: "/" },
   openGraph: {
-    type: "website",
+    type: "profile",
     locale: "en_US",
-    url: siteUrl,
-    title: "Mohamed Khalil Boujemaa — Full-Stack Developer & DevOps Enthusiast",
-    description:
-      "Software Engineering student passionate about building modern applications, Linux systems, Cloud and DevOps engineering.",
-    siteName: "Mohamed Khalil Boujemaa",
+    url: "/",
+    title,
+    description,
+    siteName: profile.name,
+    images: [portrait],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Mohamed Khalil Boujemaa — Full-Stack Developer & DevOps Enthusiast",
-    description:
-      "Software Engineering student passionate about building modern applications, Linux systems, Cloud and DevOps engineering.",
-  },
+  twitter: { card: "summary", title, description, images: [portrait] },
   icons: {
     icon: [
       { url: "/icon-light-32x32.png", media: "(prefers-color-scheme: light)" },
@@ -62,33 +59,20 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   colorScheme: "light dark",
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f7f8fb" },
-    { media: "(prefers-color-scheme: dark)", color: "#0c1018" },
-  ],
 }
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${spaceGrotesk.variable} ${geistMono.variable} bg-background`}
+      className={`${instrumentSans.variable} ${bricolageGrotesque.variable} ${geistMono.variable}`}
     >
-      <body className="font-sans antialiased">
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="dark"
-          enableSystem
-          disableTransitionOnChange
-        >
-          {children}
+      <body className="flex min-h-screen flex-col">
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
+          <PageLayout>{children}</PageLayout>
         </ThemeProvider>
-        {process.env.NODE_ENV === "production" && <Analytics />}
+        {process.env.NODE_ENV === "production" && process.env.VERCEL === "1" && <Analytics />}
       </body>
     </html>
   )

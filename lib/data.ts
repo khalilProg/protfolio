@@ -1,23 +1,21 @@
-import { Mail, MapPin } from "lucide-react"
-import { Github, Linkedin } from "@/components/icons"
-import type { ComponentType, SVGProps } from "react"
-
 export const profile = {
   name: "Mohamed Khalil Boujemaa",
   title: "Full-Stack Developer & DevOps Enthusiast",
   intro:
-    "Software Engineering student passionate about building modern applications, exploring Linux systems, and growing into Cloud and DevOps engineering. I enjoy creating reliable software, learning infrastructure technologies, and solving real-world problems through clean engineering practices.",
+    "Software Engineering student at ESPRIT, building web applications and exploring Linux, cloud infrastructure, and automation.",
   location: "Tunis, Tunisia",
   email: "Khalilboujemaa2@gmail.com",
   github: "https://github.com/khalilProg",
   linkedin: "https://www.linkedin.com/in/khalil-boujemaa/",
   image: "/myface.jpg",
+  resume: "/resume.pdf",
+  url: "https://mohamed-khalil-boujemaa.vercel.app",
 }
 
 export const navLinks = [
   { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
   { label: "Projects", href: "#projects" },
+  { label: "About", href: "#about" },
   { label: "Skills", href: "#skills" },
   { label: "Education", href: "#education" },
   { label: "Resume", href: "#resume" },
@@ -61,27 +59,36 @@ export const skillCategories: SkillCategory[] = [
   },
 ]
 
-export const stats = [
-  { value: 8, suffix: "+", label: "Languages" },
-  { value: 3, suffix: "", label: "Featured Projects" },
-  { value: 5, suffix: "+", label: "Technologies" },
-  { value: 2023, suffix: "", label: "At ESPRIT Since" },
+export const aboutParagraphs = [
+  "I am a Software Engineering student at ESPRIT based in Tunis, Tunisia. My journey started with web development and gradually expanded into backend systems, Linux administration, automation, and cloud technologies.",
+  "I enjoy understanding how systems work under the hood, optimizing workflows, and building software that is both functional and maintainable.",
+  "I use Arch Linux as my primary operating system and enjoy customizing my development environment with tools such as Neovim, Hyprland, and modern Linux\u00a0tooling.",
+  "My long-term goal is to become a DevOps and Cloud Engineer while maintaining strong software engineering fundamentals.",
 ]
 
 export type Project = {
+  id: string
+  slug: string
   title: string
   subtitle: string
   description: string
+  detailedDescription?: string
+  category: string
   features?: string[]
-  tech: string[]
-  github: string
-  image: string
+  technologies: string[]
+  images: { src: string; alt: string }[]
+  github?: string
+  demo?: string
   featured?: boolean
+  date?: string
 }
 
 export const projects: Project[] = [
   {
+    id: "bloodlink",
+    slug: "bloodlink",
     title: "BloodLink",
+    category: "Full-stack platform",
     subtitle: "Smart Blood Donation Platform",
     description:
       "A secure and modern blood donation ecosystem connecting donors, hospitals, and blood banks.",
@@ -95,29 +102,44 @@ export const projects: Project[] = [
       "AI-powered chatbot",
       "Modern user experience",
     ],
-    tech: ["Symfony", "JavaFX", "MySQL", "REST APIs", "Git"],
+    technologies: ["Symfony", "JavaFX", "MySQL", "REST APIs", "Git"],
     github:
       "https://github.com/YChaffai/Esprit-PIDEV-3A47-2026-Bloodlink",
-    image: "/projects/bloodlink.png",
+    images: [{
+      src: "/projects/bloodlink.png",
+      alt: "BloodLink dashboard with donor management, appointments, and a blood stock chart",
+    }],
     featured: true,
   },
   {
+    id: "trips-reservation",
+    slug: "trips-reservation",
     title: "Trips Reservation & Admin Dashboard",
+    category: "Web application",
     subtitle: "Reservation & Management Platform",
     description:
       "Developed reservation management functionality and an administrative dashboard allowing management of trips and reservations within a larger web platform.",
-    tech: ["PHP", "JavaScript", "Bootstrap", "Chart.js"],
+    technologies: ["PHP", "JavaScript", "Bootstrap", "Chart.js"],
     github: "https://github.com/zaabola/projet-web3",
-    image: "/projects/trips.png",
+    images: [{
+      src: "/projects/trips.png",
+      alt: "Travel Trips admin dashboard with trip listings and booking analytics",
+    }],
   },
   {
+    id: "mongodb-admin",
+    slug: "mongodb-admin",
     title: "MongoDB Admin Dashboard",
+    category: "Developer tool",
     subtitle: "Visual Database Management",
     description:
       "A modern dashboard created to manage MongoDB collections and visualize data more efficiently than working directly through terminal commands.",
-    tech: ["Next.js", "React", "Tailwind CSS", "MongoDB", "TypeScript"],
+    technologies: ["Next.js", "React", "Tailwind CSS", "MongoDB", "TypeScript"],
     github: "https://github.com/khalilProg/mongodb-admin",
-    image: "/projects/mongo-dashboard.png",
+    images: [{
+      src: "/projects/mongo-dashboard.png",
+      alt: "MongoDB admin dashboard showing collections, field statistics, and a document preview",
+    }],
   },
 ]
 
@@ -150,31 +172,28 @@ export const education: EducationItem[] = [
   },
 ]
 
-export type ContactItem = {
-  icon: ComponentType<SVGProps<SVGSVGElement>>
-  label: string
-  value: string
-  href?: string
+export type Experience = {
+  id: string
+  organization: string
+  position: string
+  startDate: string
+  endDate?: string
+  location?: string
+  description: string
+  responsibilities?: string[]
+  achievements?: string[]
+  technologies?: string[]
 }
 
-export const contactItems: ContactItem[] = [
-  { icon: MapPin, label: "Location", value: profile.location },
-  {
-    icon: Mail,
-    label: "Email",
-    value: profile.email,
-    href: `mailto:${profile.email}`,
-  },
-  {
-    icon: Github,
-    label: "GitHub",
-    value: "github.com/khalilProg",
-    href: profile.github,
-  },
-  {
-    icon: Linkedin,
-    label: "LinkedIn",
-    value: "khalil-boujemaa",
-    href: profile.linkedin,
-  },
-]
+export const experiences: Experience[] = []
+
+export function formatDate(date: string) {
+  const [year, month] = date.split("-")
+  if (!month) return year
+
+  return new Intl.DateTimeFormat("en", {
+    year: "numeric",
+    month: "short",
+    timeZone: "UTC",
+  }).format(new Date(`${year}-${month}-01T00:00:00Z`))
+}

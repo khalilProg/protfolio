@@ -1,89 +1,37 @@
-import { Award, Terminal as TerminalIcon } from "lucide-react"
+import Image from "next/image"
+import { Terminal } from "lucide-react"
+import { SectionContainer } from "@/components/page-layout"
 import { SectionHeading } from "@/components/section-heading"
-import { Reveal } from "@/components/reveal"
-import { Counter } from "@/components/counter"
-import { Card } from "@/components/ui/card"
-import { stats } from "@/lib/data"
-
-const paragraphs = [
-  "I am a Software Engineering student at ESPRIT based in Tunis, Tunisia. My journey started with web development and gradually expanded into backend systems, Linux administration, automation, and cloud technologies.",
-  "I enjoy understanding how systems work under the hood, optimizing workflows, and building software that is both functional and maintainable.",
-  "I use Arch Linux as my primary operating system and enjoy customizing my development environment with tools such as Neovim, Hyprland, and modern Linux tooling.",
-  "My long-term goal is to become a DevOps and Cloud Engineer while maintaining strong software engineering fundamentals.",
-]
+import { aboutParagraphs, profile } from "@/lib/data"
 
 export function About() {
   return (
-    <section id="about" className="relative py-24">
-      <div className="mx-auto max-w-6xl px-4 md:px-6">
-        <SectionHeading eyebrow="about" title="Engineering with curiosity" />
-
-        <div className="mt-14 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
-          <Reveal>
-            <Card className="h-full border-border/60 bg-card/50 p-7 md:p-9">
-              <div className="space-y-4">
-                {paragraphs.map((p, i) => (
-                  <p
-                    key={i}
-                    className="text-pretty leading-relaxed text-muted-foreground"
-                  >
-                    {p}
-                  </p>
-                ))}
-              </div>
-            </Card>
-          </Reveal>
-
-          <Reveal delay={0.1}>
-            <Card className="relative h-full overflow-hidden border-primary/30 bg-gradient-to-b from-primary/10 to-card/40 p-7 md:p-9">
-              <div
-                aria-hidden="true"
-                className="absolute -right-10 -top-10 size-40 rounded-full bg-primary/20 blur-3xl"
-              />
-              <div className="relative">
-                <div className="flex items-center gap-3">
-                  <span className="flex size-11 items-center justify-center rounded-xl bg-primary/15 text-primary">
-                    <Award className="size-5" />
-                  </span>
-                  <div>
-                    <p className="font-mono text-xs uppercase tracking-wider text-primary">
-                      Proudest Achievement
-                    </p>
-                  </div>
-                </div>
-                <p className="mt-5 text-pretty leading-relaxed text-foreground/90">
-                  Successfully building and maintaining a highly customized Arch
-                  Linux development environment that serves as my daily
-                  workstation for development, learning, and experimentation.
-                </p>
-                <div className="mt-6 flex items-center gap-2 rounded-lg border border-border/60 bg-background/40 px-3 py-2 font-mono text-xs text-muted-foreground">
-                  <TerminalIcon className="size-3.5 text-primary" />
-                  <span className="text-foreground">neofetch</span>
-                  <span className="text-muted-foreground">→ OS: Arch Linux</span>
-                </div>
-              </div>
-            </Card>
-          </Reveal>
-        </div>
-
-        <Reveal delay={0.15}>
-          <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-4">
-            {stats.map((stat) => (
-              <Card
-                key={stat.label}
-                className="border-border/60 bg-card/40 p-6 text-center"
-              >
-                <p className="font-heading text-3xl font-bold text-primary md:text-4xl">
-                  <Counter to={stat.value} suffix={stat.suffix} />
-                </p>
-                <p className="mt-1.5 text-sm text-muted-foreground">
-                  {stat.label}
-                </p>
-              </Card>
-            ))}
+    <SectionContainer id="about" className="bg-card">
+      <div className="grid items-start gap-8 md:grid-cols-[1fr_0.68fr] lg:gap-20">
+        <div>
+          <SectionHeading id="about" title="A systems mindset" />
+          <div className="max-w-[63ch] space-y-4 text-pretty leading-relaxed text-muted-foreground">
+            {aboutParagraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           </div>
-        </Reveal>
+          <aside aria-labelledby="achievement-heading" className="mt-8 rounded-panel bg-signal-soft p-5 sm:p-7">
+            <p className="flex items-center gap-2 text-sm font-semibold text-signal">
+              <Terminal className="size-4 shrink-0" aria-hidden="true" /> Arch Linux workstation
+            </p>
+            <h3 id="achievement-heading" className="mt-2 font-heading text-2xl font-semibold">My daily development environment</h3>
+            <p className="mt-2 max-w-prose text-pretty leading-relaxed text-muted-foreground">
+              I built and maintain a customized Arch Linux workstation for development, learning, and experimentation.
+            </p>
+          </aside>
+        </div>
+        <figure className="grid max-w-[32rem] gap-3 md:sticky md:top-24">
+          <div className="relative aspect-[5/4] overflow-hidden rounded-panel bg-secondary md:aspect-square">
+            <Image src={profile.image} alt={`Portrait of ${profile.name}`} fill sizes="(max-width: 767px) 90vw, 40vw" className="object-cover object-center" />
+          </div>
+          <figcaption className="flex flex-wrap justify-between gap-x-4 gap-y-1 border-t border-border pt-3 text-sm">
+            <span className="font-semibold">{profile.name}</span><span className="text-muted-foreground">{profile.location}</span>
+          </figcaption>
+        </figure>
       </div>
-    </section>
+    </SectionContainer>
   )
 }

@@ -1,22 +1,10 @@
-"use client"
-
-import { motion } from "motion/react"
-import {
-  Boxes,
-  CodeXml,
-  Database,
-  Layers,
-  Server,
-  TerminalSquare,
-  type LucideIcon,
-} from "lucide-react"
+import { Boxes, CodeXml, Database, Layers, Server, TerminalSquare, type LucideIcon } from "lucide-react"
+import { SectionContainer } from "@/components/page-layout"
 import { SectionHeading } from "@/components/section-heading"
-import { Reveal } from "@/components/reveal"
-import { Card } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
+import { SkillBadge } from "@/components/skill-badge"
 import { skillCategories } from "@/lib/data"
 
-const icons: Record<string, LucideIcon> = {
+const icons: Partial<Record<string, LucideIcon>> = {
   "Programming Languages": CodeXml,
   Frontend: Layers,
   Backend: Server,
@@ -25,56 +13,28 @@ const icons: Record<string, LucideIcon> = {
 }
 
 export function Skills() {
-  return (
-    <section id="skills" className="relative py-24">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 grid-pattern opacity-20 [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]"
-      />
-      <div className="relative mx-auto max-w-6xl px-4 md:px-6">
-        <SectionHeading
-          eyebrow="skills"
-          title="Tools & technologies"
-          description="The stack I use to build, ship, and operate software."
-        />
+  const ordered = [...skillCategories].sort((a, b) => Number(b.title === "Systems") - Number(a.title === "Systems"))
 
-        <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {skillCategories.map((category, i) => {
-            const Icon = icons[category.title] ?? Boxes
+  return (
+    <SectionContainer id="skills">
+      <div className="grid items-start gap-4 md:grid-cols-[0.62fr_1fr] md:gap-12 lg:gap-20">
+        <SectionHeading id="skills" title="Tools of the trade" description="The languages and tools I use for application development and Linux systems." />
+        <div className="divide-y divide-border border-y border-border">
+          {ordered.map(({ title, skills }) => {
+            const Icon = icons[title] ?? Boxes
             return (
-              <motion.div
-                key={category.title}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.5, delay: i * 0.07 }}
-              >
-                <Card className="group h-full border-border/60 bg-card/50 p-6 transition-colors hover:border-primary/40">
-                  <div className="flex items-center gap-3">
-                    <span className="flex size-10 items-center justify-center rounded-xl bg-primary/12 text-primary transition-transform group-hover:scale-110">
-                      <Icon className="size-5" />
-                    </span>
-                    <h3 className="font-heading text-base font-semibold">
-                      {category.title}
-                    </h3>
-                  </div>
-                  <div className="mt-5 flex flex-wrap gap-2">
-                    {category.skills.map((skill) => (
-                      <Badge
-                        key={skill}
-                        variant="secondary"
-                        className="rounded-md border border-border/50 bg-secondary/50 font-mono text-xs font-normal transition-colors hover:border-primary/40 hover:text-primary"
-                      >
-                        {skill}
-                      </Badge>
-                    ))}
-                  </div>
-                </Card>
-              </motion.div>
+              <div key={title} className="grid gap-3 py-4 sm:grid-cols-[11rem_1fr] sm:items-center">
+                <h3 className="flex items-center gap-2.5 font-heading text-lg font-semibold">
+                  <Icon className="size-4 shrink-0 text-signal" aria-hidden="true" /> {title}
+                </h3>
+                <ul className="flex flex-wrap gap-2">
+                  {skills.map((skill) => <li key={skill}><SkillBadge>{skill}</SkillBadge></li>)}
+                </ul>
+              </div>
             )
           })}
         </div>
       </div>
-    </section>
+    </SectionContainer>
   )
 }

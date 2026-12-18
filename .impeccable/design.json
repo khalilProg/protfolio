@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 2,
+  "title": "Design System: Khalil Boujemaa Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "copper": { "role": "primary", "displayName": "Copper traces" },
+      "mint": { "role": "secondary", "displayName": "Mint signal" }
+    },
+    "motion": [
+      { "name": "motion-fast", "value": "180ms", "purpose": "Control borders and colors" },
+      { "name": "motion-focus", "value": "320ms", "purpose": "Project previews and disclosure icons" },
+      { "name": "route-signal", "value": "1.35s", "purpose": "One pass of the hero diagram signal" }
+    ],
+    "breakpoints": [
+      { "name": "hero-split", "value": "58rem" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Copper marks the main next step.",
+      "html": "<button class=\"ds-primary\">View Projects</button>",
+      "css": ".ds-primary { min-height: 44px; padding: 0 16px; border: 1px solid transparent; border-radius: 8px; background: #ffa37f; color: #121315; font-weight: 600; } .ds-primary:focus-visible { outline: 2px solid #ffa37f; outline-offset: 4px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Circuit-board navigation and evidence-led case studies",
+    "keyCharacteristics": ["Copper and mint on graphite", "A finite CSS signal", "Project screenshots lead the case studies"]
+  }
+}
