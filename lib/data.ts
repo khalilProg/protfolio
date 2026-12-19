@@ -115,7 +115,7 @@ export const projects: Project[] = [
       "https://github.com/YChaffai/Esprit-PIDEV-3A47-2026-Bloodlink",
     images: [{
       src: "/projects/bloodlink.png",
-      alt: "BloodLink dashboard with donor management, appointments, and a blood stock chart",
+      alt: "BloodLink homepage with its blood donation message and registration controls",
     }],
     featured: true,
   },
