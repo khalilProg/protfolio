@@ -111,8 +111,7 @@ export const projects: Project[] = [
       "Modern user experience",
     ],
     technologies: ["Symfony", "JavaFX", "MySQL", "REST APIs", "Git"],
-    github:
-      "https://github.com/YChaffai/Esprit-PIDEV-3A47-2026-Bloodlink",
+    github: "https://github.com/khalilProg/bloodlink",
     images: [{
       src: "/projects/bloodlink.png",
       alt: "BloodLink homepage with its blood donation message and registration controls",
@@ -128,10 +127,10 @@ export const projects: Project[] = [
     description:
       "Developed reservation management functionality and an administrative dashboard allowing management of trips and reservations within a larger web platform.",
     technologies: ["PHP", "JavaScript", "Bootstrap", "Chart.js"],
-    github: "https://github.com/zaabola/projet-web3",
+    github: "https://github.com/khalilProg/trips-reservation",
     images: [{
-      src: "/projects/trips.png",
-      alt: "Travel Trips admin dashboard with trip listings and booking analytics",
+      src: "/projects/trips.webp",
+      alt: "Basma excursion catalog with a view of Sidi Bou Saïd and destination cards showing available seats",
     }],
   },
   {
